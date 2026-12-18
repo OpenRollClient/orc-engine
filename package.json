@@ -1,0 +1,19 @@
+{
+  "name": "@openrollclient/engine",
+  "version": "0.1.0",
+  "description": "OpenRollClient board generation and dice physics in one WebAssembly binary",
+  "type": "module",
+  "files": [
+    "engine.wasm",
+    "SHA256SUMS",
+    "THIRD-PARTY-NOTICES.txt"
+  ],
+  "exports": {
+    ".": "./engine.wasm",
+    "./engine.wasm": "./engine.wasm"
+  },
+  "repository": "github:OpenRollClient/orc-engine",
+  "publishConfig": {
+    "access": "public"
+  }
+}
