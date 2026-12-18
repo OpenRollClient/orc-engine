@@ -7,21 +7,19 @@ compiled module, checksum, and notices. A game host supplies rules and state.
 ## Install
 
 ```sh
-npm install @openrollclient/engine@0.1.0 @openrollclient/bgs@0.1.0 @openrollclient/dice@0.1.1
+bun add @openrollclient/engine@https://github.com/OpenRollClient/orc-engine/releases/download/v0.1.0/openrollclient-engine-0.1.0.tgz @openrollclient/bgs@0.1.0 @openrollclient/dice@0.1.1
 ```
 
-## Run with Node.js
+## Run with Bun
 
-Save this as `example.mjs` and run `node example.mjs` using Node 24.
+Save this as `example.mjs` and run `bun example.mjs`.
 Initialize the physics wrapper before the first simulation.
 
 ```js
-import { readFile } from 'node:fs/promises'
 import { initializeBgs } from '@openrollclient/bgs'
 import { initializeDicePhysics, polyhedronFor, simulateDiceThrow } from '@openrollclient/dice/physics'
 
-const url = new URL(import.meta.resolve('@openrollclient/engine'))
-const bytes = await readFile(url)
+const bytes = await Bun.file(new URL(import.meta.resolve('@openrollclient/engine'))).arrayBuffer()
 const board = await initializeBgs(bytes)
 if (!board.ok) throw new Error('Board kernel unavailable')
 initializeDicePhysics(bytes)
@@ -50,5 +48,5 @@ using the same URL. For a dice-only page the standalone dice solver is smaller.
 ## Verify a release
 
 Download [engine.wasm and SHA256SUMS](https://github.com/OpenRollClient/orc-engine/releases/tag/v0.1.0)
-into the same directory and run `sha256sum -c SHA256SUMS`. The npm archive
+into the same directory and run `sha256sum -c SHA256SUMS`. The package archive
 contains the identical binary. See [third-party notices](./THIRD-PARTY-NOTICES.txt).
